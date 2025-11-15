@@ -15,6 +15,7 @@ namespace Clock
         public MainForm()
         {
             InitializeComponent();
+            SetVisibiliti(false);
         }
 
         private void timer_Tick(object sender, EventArgs e)
@@ -44,12 +45,39 @@ namespace Clock
         }
         private void buttonHideControls_Click(object sender, EventArgs e)
         {
-            SetVisibiliti(false);
+            SetVisibiliti(tsmiShowControls.Checked=false);
         }
 
         private void labelTime_DoubleClick(object sender, EventArgs e)
         {
-            SetVisibiliti(true);  
+            SetVisibiliti(tsmiShowControls.Checked = true);  
         }
+
+        private void notifyIcon_DoubleClick(object sender, EventArgs e)
+        {
+            this.TopMost = true;
+            this.TopMost = false;
+        }
+
+        private void tsmiQuit_Click(object sender, EventArgs e) => this.Close();
+        
+        private void tsmiTopmost_Click(object sender, EventArgs e) =>
+            this.TopMost = tsmiTopmost.Checked;
+
+        private void tsmiShowDate_Click(object sender, EventArgs e) =>
+            checkBoxShowDate.Checked = tsmiShowDate.Checked;
+
+        private void checkBoxShowDate_CheckedChanged(object sender, EventArgs e) =>
+            tsmiShowDate.Checked = checkBoxShowDate.Checked;
+
+        private void tsmiShowWeekday_Click(object sender, EventArgs e) =>
+            checkBoxShowWeekday.Checked = tsmiShowWeekday.Checked;
+
+        private void checkBoxShowWeekday_CheckedChanged(object sender, EventArgs e) =>
+            tsmiShowWeekday.Checked = (sender as CheckBox).Checked;
+
+        private void tsmiShowControls_Click(object sender, EventArgs e) =>
+            SetVisibiliti(tsmiShowControls.Checked);
+
     }
 }
