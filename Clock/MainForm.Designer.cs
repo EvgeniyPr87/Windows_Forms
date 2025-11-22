@@ -53,6 +53,7 @@
             this.buttonHideControls = new System.Windows.Forms.Button();
             this.notifyIcon = new System.Windows.Forms.NotifyIcon(this.components);
             this.colorDialog = new System.Windows.Forms.ColorDialog();
+            this.fontDialog = new System.Windows.Forms.FontDialog();
             this.contextMenuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -87,7 +88,7 @@
             this.toolStripSeparator5,
             this.tsmiQuit});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(240, 226);
+            this.contextMenuStrip.Size = new System.Drawing.Size(240, 254);
             // 
             // tsmiTopmost
             // 
@@ -136,6 +137,7 @@
             this.tsmiChooseFont.Name = "tsmiChooseFont";
             this.tsmiChooseFont.Size = new System.Drawing.Size(239, 24);
             this.tsmiChooseFont.Text = "Choose font";
+            this.tsmiChooseFont.Click += new System.EventHandler(this.tsmiChooseFont_Click);
             // 
             // toolStripSeparator1
             // 
@@ -156,12 +158,14 @@
             this.tsmiForegroundColor.Name = "tsmiForegroundColor";
             this.tsmiForegroundColor.Size = new System.Drawing.Size(224, 26);
             this.tsmiForegroundColor.Text = "Foreground color";
+            this.tsmiForegroundColor.Click += new System.EventHandler(this.tsmiForegroundColor_Click);
             // 
             // tsmiBackgroundColor
             // 
             this.tsmiBackgroundColor.Name = "tsmiBackgroundColor";
             this.tsmiBackgroundColor.Size = new System.Drawing.Size(224, 26);
             this.tsmiBackgroundColor.Text = "Background color";
+            this.tsmiBackgroundColor.Click += new System.EventHandler(this.tsmiBackgroundColor_Click);
             // 
             // toolStripSeparator4
             // 
@@ -170,9 +174,11 @@
             // 
             // tsmiAutostart
             // 
+            this.tsmiAutostart.CheckOnClick = true;
             this.tsmiAutostart.Name = "tsmiAutostart";
             this.tsmiAutostart.Size = new System.Drawing.Size(239, 24);
             this.tsmiAutostart.Text = "Run on Windows startup";
+            this.tsmiAutostart.Click += new System.EventHandler(this.tsmiAutostart_Click);
             // 
             // toolStripSeparator5
             // 
@@ -278,6 +284,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiAutostart;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
         private System.Windows.Forms.ColorDialog colorDialog;
+        private System.Windows.Forms.FontDialog fontDialog;
     }
 }
 
