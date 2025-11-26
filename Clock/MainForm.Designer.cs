@@ -37,6 +37,7 @@
             this.tsmiShowDate = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiShowWeekday = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiShowControls = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiShowConsole = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiChooseFont = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
@@ -78,6 +79,7 @@
             this.tsmiShowDate,
             this.tsmiShowWeekday,
             this.tsmiShowControls,
+            this.tsmiShowConsole,
             this.toolStripSeparator3,
             this.tsmiChooseFont,
             this.toolStripSeparator1,
@@ -87,7 +89,7 @@
             this.toolStripSeparator5,
             this.tsmiQuit});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(240, 226);
+            this.contextMenuStrip.Size = new System.Drawing.Size(240, 278);
             // 
             // tsmiTopmost
             // 
@@ -126,6 +128,14 @@
             this.tsmiShowControls.Text = "Show controls";
             this.tsmiShowControls.Click += new System.EventHandler(this.tsmiShowControls_Click);
             // 
+            // tsmiShowConsole
+            // 
+            this.tsmiShowConsole.CheckOnClick = true;
+            this.tsmiShowConsole.Name = "tsmiShowConsole";
+            this.tsmiShowConsole.Size = new System.Drawing.Size(239, 24);
+            this.tsmiShowConsole.Text = "Show console";
+            this.tsmiShowConsole.CheckedChanged += new System.EventHandler(this.tsmiShowConsole_CheckedChanged);
+            // 
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
@@ -136,6 +146,7 @@
             this.tsmiChooseFont.Name = "tsmiChooseFont";
             this.tsmiChooseFont.Size = new System.Drawing.Size(239, 24);
             this.tsmiChooseFont.Text = "Choose font";
+            this.tsmiChooseFont.Click += new System.EventHandler(this.tsmiChooseFont_Click);
             // 
             // toolStripSeparator1
             // 
@@ -154,13 +165,13 @@
             // tsmiForegroundColor
             // 
             this.tsmiForegroundColor.Name = "tsmiForegroundColor";
-            this.tsmiForegroundColor.Size = new System.Drawing.Size(209, 26);
+            this.tsmiForegroundColor.Size = new System.Drawing.Size(224, 26);
             this.tsmiForegroundColor.Text = "Foreground color";
             // 
             // tsmiBackgroundColor
             // 
             this.tsmiBackgroundColor.Name = "tsmiBackgroundColor";
-            this.tsmiBackgroundColor.Size = new System.Drawing.Size(209, 26);
+            this.tsmiBackgroundColor.Size = new System.Drawing.Size(224, 26);
             this.tsmiBackgroundColor.Text = "Background color";
             // 
             // toolStripSeparator4
@@ -280,6 +291,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiAutostart;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
         private System.Windows.Forms.ColorDialog colorDialog;
+        private System.Windows.Forms.ToolStripMenuItem tsmiShowConsole;
     }
 }
 

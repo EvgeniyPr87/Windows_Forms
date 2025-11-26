@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -16,9 +17,10 @@ namespace Clock
         {
             InitializeComponent();
             SetVisibiliti(false);
+            FontDialog = new ChooseFont();
             this.Location = new Point
                 (
-                Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width-150,
+                Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
                50
                 );
         }
@@ -44,18 +46,18 @@ namespace Clock
             checkBoxShowDate.Visible = visible;
             checkBoxShowWeekday.Visible = visible;
             buttonHideControls.Visible = visible;
-            this.FormBorderStyle = visible? FormBorderStyle.FixedToolWindow: FormBorderStyle.None;
-            this.TransparencyKey = visible ? Color.Empty:this.BackColor;
+            this.FormBorderStyle = visible ? FormBorderStyle.FixedToolWindow : FormBorderStyle.None;
+            this.TransparencyKey = visible ? Color.Empty : this.BackColor;
             this.ShowInTaskbar = visible;
         }
         private void buttonHideControls_Click(object sender, EventArgs e)
         {
-            SetVisibiliti(tsmiShowControls.Checked=false);
+            SetVisibiliti(tsmiShowControls.Checked = false);
         }
 
         private void labelTime_DoubleClick(object sender, EventArgs e)
         {
-            SetVisibiliti(tsmiShowControls.Checked = true);  
+            SetVisibiliti(tsmiShowControls.Checked = true);
         }
 
         private void notifyIcon_DoubleClick(object sender, EventArgs e)
@@ -65,7 +67,7 @@ namespace Clock
         }
 
         private void tsmiQuit_Click(object sender, EventArgs e) => this.Close();
-        
+
         private void tsmiTopmost_Click(object sender, EventArgs e) =>
             this.TopMost = tsmiTopmost.Checked;
 
@@ -84,6 +86,21 @@ namespace Clock
         private void tsmiShowControls_Click(object sender, EventArgs e) =>
             SetVisibiliti(tsmiShowControls.Checked);
 
+        private void tsmiChooseFont_Click(object sender, EventArgs e)
+        {
+            //if()
+        }
+
+        [DllImport("kernel32.dll")]
+        public static extern bool AllocConsole();
+        [DllImport("kernel32.dll")]
+        public static extern bool FreeConsole();
+
+
+        private void tsmiShowConsole_CheckedChanged(object sender, EventArgs e)
+        {
+            bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
+        }
 
     }
 }
