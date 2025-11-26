@@ -11,13 +11,19 @@ using System.Windows.Forms;
 
 namespace Clock
 {
+
     public partial class MainForm : Form
     {
+    ColorDialog backgroundDialog;
+    ColorDialog foregroundDialog;
         public MainForm()
         {
             InitializeComponent();
             SetVisibiliti(false);
-            FontDialog = new ChooseFont();
+            backgroundDialog = new ColorDialog();
+            foregroundDialog = new ColorDialog();
+
+           // FontDialog = new ChooseFont();
             this.Location = new Point
                 (
                 Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
@@ -100,6 +106,21 @@ namespace Clock
         private void tsmiShowConsole_CheckedChanged(object sender, EventArgs e)
         {
             bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
+        }
+
+        private void tsmiForegroundColor_Click(object sender, EventArgs e)
+        {
+            if (foregroundDialog.ShowDialog() == DialogResult.OK)
+                labelTime.ForeColor = foregroundDialog.Color;
+
+        }
+
+        private void tsmiBackgroundColor_Click(object sender, EventArgs e)
+        {
+            if (backgroundDialog.ShowDialog() == DialogResult.OK)
+                labelTime.BackColor = backgroundDialog.Color;
+      
+
         }
 
     }
