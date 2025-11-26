@@ -135,6 +135,7 @@
             this.tsmiShowConsole.Size = new System.Drawing.Size(239, 24);
             this.tsmiShowConsole.Text = "Show console";
             this.tsmiShowConsole.CheckedChanged += new System.EventHandler(this.tsmiShowConsole_CheckedChanged);
+            
             // 
             // toolStripSeparator3
             // 

@@ -38,17 +38,19 @@
             // 
             // comboBoxFont
             // 
+            this.comboBoxFont.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxFont.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBoxFont.FormattingEnabled = true;
             this.comboBoxFont.Location = new System.Drawing.Point(29, 29);
             this.comboBoxFont.Name = "comboBoxFont";
-            this.comboBoxFont.Size = new System.Drawing.Size(699, 39);
+            this.comboBoxFont.Size = new System.Drawing.Size(623, 39);
             this.comboBoxFont.TabIndex = 0;
+            this.comboBoxFont.SelectedIndexChanged += new System.EventHandler(this.comboBoxFont_SelectedIndexChanged);
             // 
             // numericUpDownFontSize
             // 
             this.numericUpDownFontSize.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.numericUpDownFontSize.Location = new System.Drawing.Point(758, 30);
+            this.numericUpDownFontSize.Location = new System.Drawing.Point(690, 30);
             this.numericUpDownFontSize.Name = "numericUpDownFontSize";
             this.numericUpDownFontSize.Size = new System.Drawing.Size(159, 38);
             this.numericUpDownFontSize.TabIndex = 1;
@@ -59,7 +61,7 @@
             this.labelExample.Font = new System.Drawing.Font("Microsoft Sans Serif", 31.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelExample.Location = new System.Drawing.Point(18, 92);
             this.labelExample.Name = "labelExample";
-            this.labelExample.Size = new System.Drawing.Size(238, 63);
+            this.labelExample.Size = new System.Drawing.Size(233, 61);
             this.labelExample.TabIndex = 2;
             this.labelExample.Text = "Exemple";
             // 
@@ -67,7 +69,7 @@
             // 
             this.buttonOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.buttonOK.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonOK.Location = new System.Drawing.Point(569, 272);
+            this.buttonOK.Location = new System.Drawing.Point(493, 212);
             this.buttonOK.Name = "buttonOK";
             this.buttonOK.Size = new System.Drawing.Size(159, 58);
             this.buttonOK.TabIndex = 3;
@@ -79,7 +81,7 @@
             // 
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonCancel.Location = new System.Drawing.Point(758, 272);
+            this.buttonCancel.Location = new System.Drawing.Point(690, 212);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(159, 58);
             this.buttonCancel.TabIndex = 4;
@@ -90,7 +92,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(947, 366);
+            this.ClientSize = new System.Drawing.Size(882, 298);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonOK);
             this.Controls.Add(this.labelExample);
@@ -98,6 +100,7 @@
             this.Controls.Add(this.comboBoxFont);
             this.Name = "ChooseFont";
             this.Text = "ChooseFont";
+            this.Load += new System.EventHandler(this.ChooseFont_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownFontSize)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

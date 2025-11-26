@@ -9,19 +9,21 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+
 namespace Clock
 {
-
     public partial class MainForm : Form
     {
     ColorDialog backgroundDialog;
     ColorDialog foregroundDialog;
+    ChooseFont fontDialog;
         public MainForm()
         {
             InitializeComponent();
             SetVisibiliti(false);
             backgroundDialog = new ColorDialog();
             foregroundDialog = new ColorDialog();
+            fontDialog = new ChooseFont();
             this.Location = new Point
                 (
                 Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
@@ -89,22 +91,6 @@ namespace Clock
         private void tsmiShowControls_Click(object sender, EventArgs e) =>
             SetVisibiliti(tsmiShowControls.Checked);
 
-        private void tsmiChooseFont_Click(object sender, EventArgs e)
-        {
-            //if()
-        }
-
-        [DllImport("kernel32.dll")]
-        public static extern bool AllocConsole();
-        [DllImport("kernel32.dll")]
-        public static extern bool FreeConsole();
-
-
-        private void tsmiShowConsole_CheckedChanged(object sender, EventArgs e)
-        {
-            bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
-        }
-
         private void tsmiForegroundColor_Click(object sender, EventArgs e)
         {
             if (foregroundDialog.ShowDialog() == DialogResult.OK)
@@ -115,6 +101,19 @@ namespace Clock
             if (backgroundDialog.ShowDialog() == DialogResult.OK)
                 labelTime.BackColor = backgroundDialog.Color;
         }
+        private void tsmiChooseFont_Click(object sender, EventArgs e)
+        {
+            if (fontDialog.ShowDialog() == DialogResult.OK)
+                labelTime.Font = fontDialog.Font;
+        }
 
+        [DllImport("kernel32.dll")]
+        public static extern bool AllocConsole();
+        [DllImport("kernel32.dll")]
+        public static extern bool FreeConsole();
+        private void tsmiShowConsole_CheckedChanged(object sender, EventArgs e)
+        {
+            bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
+        }
     }
 }
