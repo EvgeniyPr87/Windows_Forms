@@ -22,15 +22,12 @@ namespace Clock
             SetVisibiliti(false);
             backgroundDialog = new ColorDialog();
             foregroundDialog = new ColorDialog();
-
-           // FontDialog = new ChooseFont();
             this.Location = new Point
                 (
                 Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
                50
                 );
         }
-
         private void timer_Tick(object sender, EventArgs e)
         {
             labelTime.Text = DateTime.Now.ToString
@@ -112,15 +109,11 @@ namespace Clock
         {
             if (foregroundDialog.ShowDialog() == DialogResult.OK)
                 labelTime.ForeColor = foregroundDialog.Color;
-
         }
-
         private void tsmiBackgroundColor_Click(object sender, EventArgs e)
         {
             if (backgroundDialog.ShowDialog() == DialogResult.OK)
                 labelTime.BackColor = backgroundDialog.Color;
-      
-
         }
 
     }
