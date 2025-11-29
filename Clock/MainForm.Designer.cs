@@ -136,6 +136,7 @@
             this.tsmiAlarrms.Name = "tsmiAlarrms";
             this.tsmiAlarrms.Size = new System.Drawing.Size(239, 24);
             this.tsmiAlarrms.Text = "Alarrms";
+            this.tsmiAlarrms.Click += new System.EventHandler(this.tsmiAlarrms_Click);
             // 
             // toolStripSeparator7
             // 

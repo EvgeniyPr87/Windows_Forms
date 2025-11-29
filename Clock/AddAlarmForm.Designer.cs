@@ -31,6 +31,7 @@
             this.cbUseDate = new System.Windows.Forms.CheckBox();
             this.dtpDate = new System.Windows.Forms.DateTimePicker();
             this.dtbTime = new System.Windows.Forms.DateTimePicker();
+            this.cldWeekDay = new System.Windows.Forms.CheckedListBox();
             this.SuspendLayout();
             // 
             // cbUseDate
@@ -63,11 +64,34 @@
             this.dtbTime.Size = new System.Drawing.Size(180, 38);
             this.dtbTime.TabIndex = 2;
             // 
+            // cldWeekDay
+            // 
+            this.cldWeekDay.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.cldWeekDay.CheckOnClick = true;
+            this.cldWeekDay.ColumnWidth = 42;
+            this.cldWeekDay.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.cldWeekDay.FormattingEnabled = true;
+            this.cldWeekDay.IntegralHeight = false;
+            this.cldWeekDay.Items.AddRange(new object[] {
+            "Пн",
+            "Вт",
+            "Ср",
+            "Чт",
+            "Пт",
+            "Сб",
+            "Вс"});
+            this.cldWeekDay.Location = new System.Drawing.Point(13, 140);
+            this.cldWeekDay.MultiColumn = true;
+            this.cldWeekDay.Name = "cldWeekDay";
+            this.cldWeekDay.Size = new System.Drawing.Size(397, 26);
+            this.cldWeekDay.TabIndex = 3;
+            // 
             // AddAlarmForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(437, 397);
+            this.ClientSize = new System.Drawing.Size(449, 397);
+            this.Controls.Add(this.cldWeekDay);
             this.Controls.Add(this.dtbTime);
             this.Controls.Add(this.dtpDate);
             this.Controls.Add(this.cbUseDate);
@@ -83,5 +107,6 @@
         private System.Windows.Forms.CheckBox cbUseDate;
         private System.Windows.Forms.DateTimePicker dtpDate;
         private System.Windows.Forms.DateTimePicker dtbTime;
+        private System.Windows.Forms.CheckedListBox cldWeekDay;
     }
 }

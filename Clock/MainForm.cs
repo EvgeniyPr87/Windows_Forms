@@ -17,6 +17,7 @@ namespace Clock
     ColorDialog backgroundDialog;
     ColorDialog foregroundDialog;
     ChooseFont fontDialog;
+        AlarmsForm alarms;
   
         public MainForm()
         {
@@ -25,6 +26,7 @@ namespace Clock
             backgroundDialog = new ColorDialog();
             foregroundDialog = new ColorDialog();
             fontDialog = new ChooseFont();
+            alarms = new AlarmsForm();
            
             this.Location = new Point
                 (
@@ -121,5 +123,9 @@ namespace Clock
             bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
         }
 
+        private void tsmiAlarrms_Click(object sender, EventArgs e)
+        {
+            alarms.ShowDialog();
+        }
     }
 }

@@ -50,6 +50,7 @@
             this.btnName.TabIndex = 1;
             this.btnName.Text = "Добавить";
             this.btnName.UseVisualStyleBackColor = true;
+            this.btnName.Click += new System.EventHandler(this.btnName_Click);
             // 
             // btnDelit
             // 
