@@ -31,7 +31,11 @@
             this.cbUseDate = new System.Windows.Forms.CheckBox();
             this.dtpDate = new System.Windows.Forms.DateTimePicker();
             this.dtbTime = new System.Windows.Forms.DateTimePicker();
-            this.cldWeekDay = new System.Windows.Forms.CheckedListBox();
+            this.clbWeekDays = new System.Windows.Forms.CheckedListBox();
+            this.btnFile = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnOK = new System.Windows.Forms.Button();
+            this.lblFile = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // cbUseDate
@@ -44,6 +48,7 @@
             this.cbUseDate.TabIndex = 0;
             this.cbUseDate.Text = "На конкретную дату";
             this.cbUseDate.UseVisualStyleBackColor = true;
+            this.cbUseDate.CheckedChanged += new System.EventHandler(this.cbUseDate_CheckedChanged);
             // 
             // dtpDate
             // 
@@ -61,18 +66,19 @@
             this.dtbTime.Format = System.Windows.Forms.DateTimePickerFormat.Time;
             this.dtbTime.Location = new System.Drawing.Point(230, 78);
             this.dtbTime.Name = "dtbTime";
+            this.dtbTime.ShowUpDown = true;
             this.dtbTime.Size = new System.Drawing.Size(180, 38);
             this.dtbTime.TabIndex = 2;
             // 
-            // cldWeekDay
+            // clbWeekDays
             // 
-            this.cldWeekDay.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.cldWeekDay.CheckOnClick = true;
-            this.cldWeekDay.ColumnWidth = 42;
-            this.cldWeekDay.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.cldWeekDay.FormattingEnabled = true;
-            this.cldWeekDay.IntegralHeight = false;
-            this.cldWeekDay.Items.AddRange(new object[] {
+            this.clbWeekDays.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.clbWeekDays.CheckOnClick = true;
+            this.clbWeekDays.ColumnWidth = 42;
+            this.clbWeekDays.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.clbWeekDays.FormattingEnabled = true;
+            this.clbWeekDays.IntegralHeight = false;
+            this.clbWeekDays.Items.AddRange(new object[] {
             "Пн",
             "Вт",
             "Ср",
@@ -80,23 +86,72 @@
             "Пт",
             "Сб",
             "Вс"});
-            this.cldWeekDay.Location = new System.Drawing.Point(13, 140);
-            this.cldWeekDay.MultiColumn = true;
-            this.cldWeekDay.Name = "cldWeekDay";
-            this.cldWeekDay.Size = new System.Drawing.Size(397, 26);
-            this.cldWeekDay.TabIndex = 3;
+            this.clbWeekDays.Location = new System.Drawing.Point(13, 140);
+            this.clbWeekDays.MultiColumn = true;
+            this.clbWeekDays.Name = "clbWeekDays";
+            this.clbWeekDays.Size = new System.Drawing.Size(397, 26);
+            this.clbWeekDays.TabIndex = 3;
+            // 
+            // btnFile
+            // 
+            this.btnFile.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnFile.Location = new System.Drawing.Point(13, 330);
+            this.btnFile.Name = "btnFile";
+            this.btnFile.Size = new System.Drawing.Size(119, 38);
+            this.btnFile.TabIndex = 4;
+            this.btnFile.Text = "Обзор";
+            this.btnFile.UseVisualStyleBackColor = true;
+            this.btnFile.Click += new System.EventHandler(this.btnFile_Click);
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnCancel.Location = new System.Drawing.Point(302, 330);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(119, 38);
+            this.btnCancel.TabIndex = 5;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            // 
+            // btnOK
+            // 
+            this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnOK.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnOK.Location = new System.Drawing.Point(177, 330);
+            this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(119, 38);
+            this.btnOK.TabIndex = 6;
+            this.btnOK.Text = "ОК";
+            this.btnOK.UseVisualStyleBackColor = true;
+            // 
+            // lblFile
+            // 
+            this.lblFile.AutoSize = true;
+            this.lblFile.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblFile.Location = new System.Drawing.Point(13, 198);
+            this.lblFile.Name = "lblFile";
+            this.lblFile.Size = new System.Drawing.Size(43, 25);
+            this.lblFile.TabIndex = 7;
+            this.lblFile.Text = "File";
             // 
             // AddAlarmForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(449, 397);
-            this.Controls.Add(this.cldWeekDay);
+            this.ClientSize = new System.Drawing.Size(429, 384);
+            this.Controls.Add(this.lblFile);
+            this.Controls.Add(this.btnOK);
+            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.btnFile);
+            this.Controls.Add(this.clbWeekDays);
             this.Controls.Add(this.dtbTime);
             this.Controls.Add(this.dtpDate);
             this.Controls.Add(this.cbUseDate);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "AddAlarmForm";
             this.Text = "AddAlarmForm";
+            this.Load += new System.EventHandler(this.AddAlarmForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -107,6 +162,10 @@
         private System.Windows.Forms.CheckBox cbUseDate;
         private System.Windows.Forms.DateTimePicker dtpDate;
         private System.Windows.Forms.DateTimePicker dtbTime;
-        private System.Windows.Forms.CheckedListBox cldWeekDay;
+        private System.Windows.Forms.CheckedListBox clbWeekDays;
+        private System.Windows.Forms.Button btnFile;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.Label lblFile;
     }
 }

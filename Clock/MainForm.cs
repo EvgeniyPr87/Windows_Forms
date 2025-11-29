@@ -26,7 +26,7 @@ namespace Clock
             backgroundDialog = new ColorDialog();
             foregroundDialog = new ColorDialog();
             fontDialog = new ChooseFont();
-            alarms = new AlarmsForm();
+            alarms = new AlarmsForm(this);
            
             this.Location = new Point
                 (
@@ -48,7 +48,7 @@ namespace Clock
                 labelTime.Text += $"\n{DateTime.Now.ToString("yyyy.MM.dd")}";
             if (checkBoxShowWeekday.Checked)
                 labelTime.Text += $"\n{DateTime.Now.DayOfWeek}";
-
+            notifyIcon.Text = labelTime.Text;
         
         }
 
