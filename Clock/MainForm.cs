@@ -17,6 +17,7 @@ namespace Clock
     ColorDialog backgroundDialog;
     ColorDialog foregroundDialog;
     ChooseFont fontDialog;
+    AlarmClock alarmClock;
         public MainForm()
         {
             InitializeComponent();
@@ -24,6 +25,7 @@ namespace Clock
             backgroundDialog = new ColorDialog();
             foregroundDialog = new ColorDialog();
             fontDialog = new ChooseFont();
+            alarmClock = new AlarmClock();
             this.Location = new Point
                 (
                 Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
@@ -44,6 +46,8 @@ namespace Clock
                 labelTime.Text += $"\n{DateTime.Now.ToString("yyyy.MM.dd")}";
             if (checkBoxShowWeekday.Checked)
                 labelTime.Text += $"\n{DateTime.Now.DayOfWeek}";
+
+        
         }
 
         void SetVisibiliti(bool visible)
@@ -106,6 +110,10 @@ namespace Clock
             if (fontDialog.ShowDialog() == DialogResult.OK)
                 labelTime.Font = fontDialog.Font;
         }
+        private void tsmiAlarrmClock_Click(object sender, EventArgs e)
+        {
+            alarmClock.ShowDialog();
+        }
 
         [DllImport("kernel32.dll")]
         public static extern bool AllocConsole();
@@ -115,5 +123,6 @@ namespace Clock
         {
             bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
         }
+
     }
 }
