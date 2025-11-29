@@ -69,7 +69,9 @@
             this.Controls.Add(this.btnDelit);
             this.Controls.Add(this.btnName);
             this.Controls.Add(this.lbAlarmList);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "AlarmsForm";
+            this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "AlarmsForm";
             this.Load += new System.EventHandler(this.AlarmsForm_Load);

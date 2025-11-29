@@ -33,6 +33,7 @@ namespace Clock
                 Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
                50
                 );
+           // AllocConsole();
         }
         private void timer_Tick(object sender, EventArgs e)
         {
