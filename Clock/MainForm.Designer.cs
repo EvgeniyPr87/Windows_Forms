@@ -37,7 +37,7 @@
             this.tsmiShowDate = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiShowWeekday = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
-            this.tsmiAlarrmClock = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiAlarrms = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiShowControls = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiShowConsole = new System.Windows.Forms.ToolStripMenuItem();
@@ -82,14 +82,14 @@
             this.tsmiShowDate,
             this.tsmiShowWeekday,
             this.toolStripSeparator6,
-            this.tsmiAlarrmClock,
-            this.toolStripSeparator7,
             this.tsmiShowControls,
             this.tsmiShowConsole,
             this.toolStripSeparator3,
             this.tsmiChooseFont,
-            this.toolStripSeparator1,
+            this.toolStripSeparator7,
             this.tsmiColors,
+            this.toolStripSeparator1,
+            this.tsmiAlarrms,
             this.toolStripSeparator4,
             this.tsmiAutostart,
             this.toolStripSeparator5,
@@ -131,12 +131,11 @@
             this.toolStripSeparator6.Name = "toolStripSeparator6";
             this.toolStripSeparator6.Size = new System.Drawing.Size(236, 6);
             // 
-            // tsmiAlarrmClock
+            // tsmiAlarrms
             // 
-            this.tsmiAlarrmClock.Name = "tsmiAlarrmClock";
-            this.tsmiAlarrmClock.Size = new System.Drawing.Size(239, 24);
-            this.tsmiAlarrmClock.Text = "Alarrm clock";
-            this.tsmiAlarrmClock.Click += new System.EventHandler(this.tsmiAlarrmClock_Click);
+            this.tsmiAlarrms.Name = "tsmiAlarrms";
+            this.tsmiAlarrms.Size = new System.Drawing.Size(239, 24);
+            this.tsmiAlarrms.Text = "Alarrms";
             // 
             // toolStripSeparator7
             // 
@@ -318,7 +317,7 @@
         private System.Windows.Forms.ColorDialog colorDialog;
         private System.Windows.Forms.ToolStripMenuItem tsmiShowConsole;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
-        private System.Windows.Forms.ToolStripMenuItem tsmiAlarrmClock;
+        private System.Windows.Forms.ToolStripMenuItem tsmiAlarrms;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
     }
 }
