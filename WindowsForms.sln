@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Clock", "Clock\Clock.csproj
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsFormsApp1", "WindowsFormsApp1\WindowsFormsApp1.csproj", "{F11B85E3-7BEE-4409-B9CB-3D3CE16E21F2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomBorder", "CustomBorder\CustomBorder.csproj", "{E11A967D-286B-4E2C-B58B-08F02D092B21}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -31,6 +33,14 @@ Global
 		{F11B85E3-7BEE-4409-B9CB-3D3CE16E21F2}.Release|x64.Build.0 = Release|Any CPU
 		{F11B85E3-7BEE-4409-B9CB-3D3CE16E21F2}.Release|x86.ActiveCfg = Release|Any CPU
 		{F11B85E3-7BEE-4409-B9CB-3D3CE16E21F2}.Release|x86.Build.0 = Release|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Debug|x64.Build.0 = Debug|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Debug|x86.Build.0 = Debug|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Release|x64.ActiveCfg = Release|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Release|x64.Build.0 = Release|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Release|x86.ActiveCfg = Release|Any CPU
+		{E11A967D-286B-4E2C-B58B-08F02D092B21}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
