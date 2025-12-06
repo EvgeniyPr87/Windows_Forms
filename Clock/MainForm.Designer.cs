@@ -37,16 +37,16 @@
             this.tsmiShowDate = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiShowWeekday = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
-            this.tsmiAlarrms = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiShowControls = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiShowConsole = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiChooseFont = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiColors = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiForegroundColor = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiBackgroundColor = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.tsmiAlarrms = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiAutostart = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
@@ -131,18 +131,6 @@
             this.toolStripSeparator6.Name = "toolStripSeparator6";
             this.toolStripSeparator6.Size = new System.Drawing.Size(236, 6);
             // 
-            // tsmiAlarrms
-            // 
-            this.tsmiAlarrms.Name = "tsmiAlarrms";
-            this.tsmiAlarrms.Size = new System.Drawing.Size(239, 24);
-            this.tsmiAlarrms.Text = "Alarrms";
-            this.tsmiAlarrms.Click += new System.EventHandler(this.tsmiAlarrms_Click);
-            // 
-            // toolStripSeparator7
-            // 
-            this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(236, 6);
-            // 
             // tsmiShowControls
             // 
             this.tsmiShowControls.CheckOnClick = true;
@@ -171,10 +159,10 @@
             this.tsmiChooseFont.Text = "Choose font";
             this.tsmiChooseFont.Click += new System.EventHandler(this.tsmiChooseFont_Click);
             // 
-            // toolStripSeparator1
+            // toolStripSeparator7
             // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(236, 6);
+            this.toolStripSeparator7.Name = "toolStripSeparator7";
+            this.toolStripSeparator7.Size = new System.Drawing.Size(236, 6);
             // 
             // tsmiColors
             // 
@@ -199,6 +187,18 @@
             this.tsmiBackgroundColor.Text = "Background color";
             this.tsmiBackgroundColor.Click += new System.EventHandler(this.tsmiBackgroundColor_Click);
             // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(236, 6);
+            // 
+            // tsmiAlarrms
+            // 
+            this.tsmiAlarrms.Name = "tsmiAlarrms";
+            this.tsmiAlarrms.Size = new System.Drawing.Size(239, 24);
+            this.tsmiAlarrms.Text = "Alarrms";
+            this.tsmiAlarrms.Click += new System.EventHandler(this.tsmiAlarrms_Click);
+            // 
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
@@ -206,9 +206,11 @@
             // 
             // tsmiAutostart
             // 
+            this.tsmiAutostart.CheckOnClick = true;
             this.tsmiAutostart.Name = "tsmiAutostart";
             this.tsmiAutostart.Size = new System.Drawing.Size(239, 24);
             this.tsmiAutostart.Text = "Run on Windows startup";
+            this.tsmiAutostart.CheckedChanged += new System.EventHandler(this.tsmiAutostart_CheckedChanged);
             // 
             // toolStripSeparator5
             // 

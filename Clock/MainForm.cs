@@ -8,13 +8,28 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
+using Microsoft.Win32;
 
 
 namespace Clock
 {
     public partial class MainForm : Form
     {
-    ColorDialog backgroundDialog;
+        ///////////////////////////////////////////////////
+        // string path = Environment.
+        //       GetFolderPath(Environment.SpecialFolder.ApplicationData)
+        //      +@"\LOGTEST";
+
+        //string filePath = Environment.
+        //       GetFolderPath(Environment.SpecialFolder.ApplicationData)
+        //       + @"\LOGTEST"+@"\log.t";
+        string path = @"C:\Users\ypron\source\repos\WindowsForms\Clock";
+        string filePath = @"C:\Users\ypron\source\repos\WindowsForms\Clock" +
+            @"\log.t";
+        ///////////////////////////////////////////////////
+
+        ColorDialog backgroundDialog;
     ColorDialog foregroundDialog;
     ChooseFont fontDialog;
         AlarmsForm alarms;
@@ -33,7 +48,21 @@ namespace Clock
                 Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
                50
                 );
-           // AllocConsole();
+            ///////////////////////////////////////////////
+            if(!Directory.Exists(path))
+            {
+                Directory.CreateDirectory(path);
+                using(File.Create(filePath));
+            }
+            else
+            {
+                if(!File.Exists(filePath))
+                {
+                    using (File.Create(filePath)) ;
+                }
+            }
+            ////////////////////////////////////////////
+            //AllocConsole();
         }
         private void timer_Tick(object sender, EventArgs e)
         {
@@ -62,6 +91,13 @@ namespace Clock
             this.TransparencyKey = visible ? Color.Empty : this.BackColor;
             this.ShowInTaskbar = visible;
         }
+        ////////////////////////////////////////////
+       
+
+
+        ////////////////////////////////////////////
+
+
         private void buttonHideControls_Click(object sender, EventArgs e)
         {
             SetVisibiliti(tsmiShowControls.Checked = false);
@@ -127,6 +163,14 @@ namespace Clock
         private void tsmiAlarrms_Click(object sender, EventArgs e)
         {
             alarms.ShowDialog();
+        }
+
+        private void tsmiAutostart_CheckedChanged(object sender, EventArgs e)
+        {
+            RegistryKey registry = Registry.CurrentUser.OpenSubKey("\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",true);
+            if (tsmiAutostart.Checked) registry.SetValue("clock SPU_411", Application.ExecutablePath);
+            else registry.DeleteValue("clock SPU_411", false);
+            registry.Dispose();
         }
     }
 }
