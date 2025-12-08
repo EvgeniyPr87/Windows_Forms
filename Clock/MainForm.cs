@@ -22,6 +22,7 @@ namespace Clock
         public MainForm()
         {
             InitializeComponent();
+            LoadSettings();
             SetVisibiliti(false);
             backgroundDialog = new ColorDialog();
             foregroundDialog = new ColorDialog();
@@ -78,7 +79,11 @@ namespace Clock
             this.TopMost = false;
         }
 
-        private void tsmiQuit_Click(object sender, EventArgs e) => this.Close();
+        private void tsmiQuit_Click(object sender, EventArgs e)  
+            {
+            this.SaveSettings();
+            this.Close(); 
+        }
 
         private void tsmiTopmost_Click(object sender, EventArgs e) =>
             this.TopMost = tsmiTopmost.Checked;
@@ -127,6 +132,42 @@ namespace Clock
         private void tsmiAlarrms_Click(object sender, EventArgs e)
         {
             alarms.ShowDialog();
+        }
+
+        private void LoadSettings()
+        {
+            Properties.Settings setts = new Properties.Settings();
+
+            tsmiTopmost.Checked = setts.topMost;
+            tsmiShowDate.Checked = setts.checkShowDate;
+            tsmiShowWeekday.Checked = setts.checkShowWeekday;
+            
+            SetVisibiliti(setts.visible);
+            labelTime.ForeColor = setts.foreColor;
+            labelTime.BackColor = setts.backColor;
+            labelTime.Font = setts.font;
+
+        }
+
+        private void SaveSettings()
+        {
+            Properties.Settings setts = new Properties.Settings();
+            setts.topMost = tsmiTopmost.Checked;
+            setts.checkShowDate = tsmiShowDate.Checked;
+            setts.checkShowWeekday = tsmiShowWeekday.Checked;
+            //setts.visible = checkBoxShowWeekday.Visible && checkBoxShowDate.Visible;
+            SetVisibiliti(setts.visible);
+            setts.foreColor = labelTime.ForeColor;
+            setts.backColor = labelTime.BackColor;
+            setts.font = labelTime.Font;
+            setts.Save();
+        }
+
+        private void tsmiAutostart_CheckedChanged(object sender, EventArgs e)
+        {
+            bool isRun = false;
+
+
         }
     }
 }
