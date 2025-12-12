@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,7 +22,7 @@ namespace Clock
             dtpDate.Enabled = cbUseDate.Checked;
             fileDialog = new OpenFileDialog();
             fileDialog.Filter = "All files | *.mp3; *.flacc|MP-3 file (*.mp3)|*.mp3|Flac files(*.flacc)|*.flacc";
-            Alarm = new Alarm();
+           // Alarm = new Alarm();
         }
         public AddAlarmForm(Form parent) : this()
         {
@@ -38,7 +39,8 @@ namespace Clock
         private void btnFile_Click(object sender, EventArgs e)
         {
             fileDialog.ShowDialog();
-            lblFile.Text = fileDialog.FileName;
+            //lblFile.Text = fileDialog.FileName;
+            lblFile.Text = Path.GetFileNameWithoutExtension(fileDialog.FileName);
         }
 
         private void AddAlarmForm_Load(object sender, EventArgs e)
@@ -48,7 +50,6 @@ namespace Clock
 
         private void clbWeekDays_MouseUp(object sender, MouseEventArgs e)
         {
-            //Console.WriteLine("WeekDays");
             string weekdays = "";
             string indexes = "";
             for (int i = 0; i < (sender as CheckedListBox).CheckedItems.Count; i++)

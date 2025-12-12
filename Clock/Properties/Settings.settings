@@ -8,10 +8,10 @@
     <Setting Name="visible" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
-    <Setting Name="checkShowDate" Type="System.Boolean" Scope="User">
+    <Setting Name="chSDate" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
-    <Setting Name="checkShowWeekday" Type="System.Boolean" Scope="User">
+    <Setting Name="chSWeekday" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="showControls" Type="System.Boolean" Scope="User">
@@ -23,7 +23,19 @@
     <Setting Name="backColor" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="font" Type="System.Drawing.Font" Scope="User">
+    <Setting Name="fontText" Type="System.Drawing.Font" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="isRun" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="chSControl" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="autostart" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="alarm" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
   </Settings>

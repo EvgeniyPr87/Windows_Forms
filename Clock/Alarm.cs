@@ -19,11 +19,18 @@ namespace Clock
             {
                 Weekdays |= (byte)(1 << days[i]);
             }
+        }
+        public Alarm(Alarm other)
+        {
+            this.Date = other.Date;
+            this.Time = other.Time;
+            this.Weekdays = other.Weekdays;
+            this.Filename = other.Filename;
 
         }
         public override string ToString()
         {
-            return $"{Date.ToString("yyyy.MM.dd")}\t{Time.ToString("hh:mm:ss tt")}\t{Weekdays}\t{Filename.Split('\\').Last()}"; ;
+            return $"{Date.ToString("yyyy.MM.dd")}--{Time.ToString("hh:mm:ss tt")}--{Weekdays}--{Filename.Split('\\').Last()}"; ;
         }
     }
 }

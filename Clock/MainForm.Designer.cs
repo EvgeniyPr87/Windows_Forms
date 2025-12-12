@@ -95,7 +95,7 @@
             this.toolStripSeparator5,
             this.tsmiQuit});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(240, 318);
+            this.contextMenuStrip.Size = new System.Drawing.Size(240, 286);
             // 
             // tsmiTopmost
             // 
@@ -145,7 +145,6 @@
             this.tsmiShowConsole.Name = "tsmiShowConsole";
             this.tsmiShowConsole.Size = new System.Drawing.Size(239, 24);
             this.tsmiShowConsole.Text = "Show console";
-            this.tsmiShowConsole.CheckedChanged += new System.EventHandler(this.tsmiShowConsole_CheckedChanged);
             // 
             // toolStripSeparator3
             // 
@@ -287,6 +286,7 @@
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Clock_SPU_411";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
             this.contextMenuStrip.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -133,9 +133,8 @@
             this.lblFile.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.lblFile.Location = new System.Drawing.Point(13, 198);
             this.lblFile.Name = "lblFile";
-            this.lblFile.Size = new System.Drawing.Size(43, 25);
+            this.lblFile.Size = new System.Drawing.Size(0, 25);
             this.lblFile.TabIndex = 7;
-            this.lblFile.Text = "File";
             // 
             // AddAlarmForm
             // 

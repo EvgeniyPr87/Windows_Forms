@@ -41,6 +41,7 @@
             this.lbAlarmList.Name = "lbAlarmList";
             this.lbAlarmList.Size = new System.Drawing.Size(569, 356);
             this.lbAlarmList.TabIndex = 0;
+            this.lbAlarmList.SelectedIndexChanged += new System.EventHandler(this.lbAlarmList_SelectedIndexChanged);
             // 
             // btnName
             // 
@@ -56,10 +57,11 @@
             // 
             this.btnDelit.Location = new System.Drawing.Point(633, 126);
             this.btnDelit.Name = "btnDelit";
-            this.btnDelit.Size = new System.Drawing.Size(155, 41);
+            this.btnDelit.Size = new System.Drawing.Size(155, 46);
             this.btnDelit.TabIndex = 2;
             this.btnDelit.Text = "Удалить";
             this.btnDelit.UseVisualStyleBackColor = true;
+            this.btnDelit.Click += new System.EventHandler(this.btnDelit_Click);
             // 
             // AlarmsForm
             // 

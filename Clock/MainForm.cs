@@ -1,13 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Win32;
 
 
 namespace Clock
@@ -18,7 +13,10 @@ namespace Clock
     ColorDialog foregroundDialog;
     ChooseFont fontDialog;
         AlarmsForm alarms;
-  
+        Alarm alarm;
+
+       // public bool bLbAlarmList { get; private set; }
+
         public MainForm()
         {
             InitializeComponent();
@@ -34,7 +32,7 @@ namespace Clock
                 Screen.PrimaryScreen.Bounds.Width - this.labelTime.Width - 150,
                50
                 );
-           // AllocConsole();
+            // AllocConsole();
         }
         private void timer_Tick(object sender, EventArgs e)
         {
@@ -50,8 +48,11 @@ namespace Clock
                 labelTime.Text += $"\n{DateTime.Now.ToString("yyyy.MM.dd")}";
             if (checkBoxShowWeekday.Checked)
                 labelTime.Text += $"\n{DateTime.Now.DayOfWeek}";
+
             notifyIcon.Text = labelTime.Text;
-        
+
+            //alarm = new Alarm();
+
         }
 
         void SetVisibiliti(bool visible)
@@ -120,54 +121,70 @@ namespace Clock
         }
       
 
-        [DllImport("kernel32.dll")]
-        public static extern bool AllocConsole();
-        [DllImport("kernel32.dll")]
-        public static extern bool FreeConsole();
-        private void tsmiShowConsole_CheckedChanged(object sender, EventArgs e)
-        {
-            bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
-        }
+        //[DllImport("kernel32.dll")]
+        //public static extern bool AllocConsole();
+        //[DllImport("kernel32.dll")]
+        //public static extern bool FreeConsole();
+        //private void tsmiShowConsole_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    bool console = (sender as ToolStripMenuItem).Checked ? AllocConsole() : FreeConsole();
+        //}
 
         private void tsmiAlarrms_Click(object sender, EventArgs e)
         {
             alarms.ShowDialog();
         }
 
+        private void tsmiAutostart_CheckedChanged(object sender, EventArgs e)
+        {
+            string key_name = "ClockSPU_411";
+            string puth = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+
+            RegistryKey registry = Registry.CurrentUser.OpenSubKey(puth, true);
+
+            if (tsmiAutostart.Checked) registry.SetValue(key_name, Application.ExecutablePath);
+            else registry.DeleteValue(key_name, false);
+            
+            registry.Dispose();
+        }
         private void LoadSettings()
         {
             Properties.Settings setts = new Properties.Settings();
 
             tsmiTopmost.Checked = setts.topMost;
-            tsmiShowDate.Checked = setts.checkShowDate;
-            tsmiShowWeekday.Checked = setts.checkShowWeekday;
             
-            SetVisibiliti(setts.visible);
+            checkBoxShowWeekday.Checked = setts.chSWeekday;
+            checkBoxShowDate.Checked = setts.chSDate;
+            tsmiShowControls.Checked = setts.chSControl;
+            tsmiAutostart.Checked = setts.autostart;
+           
+
             labelTime.ForeColor = setts.foreColor;
             labelTime.BackColor = setts.backColor;
-            labelTime.Font = setts.font;
+            this.labelTime.Font = setts.fontText;
+
+            
 
         }
-
         private void SaveSettings()
         {
             Properties.Settings setts = new Properties.Settings();
             setts.topMost = tsmiTopmost.Checked;
-            setts.checkShowDate = tsmiShowDate.Checked;
-            setts.checkShowWeekday = tsmiShowWeekday.Checked;
-            //setts.visible = checkBoxShowWeekday.Visible && checkBoxShowDate.Visible;
-            SetVisibiliti(setts.visible);
+
+            setts.chSDate = tsmiShowDate.Checked;
+            setts.chSWeekday = tsmiShowWeekday.Checked;
+            setts.chSControl = tsmiShowControls.Checked;
+            setts.autostart = tsmiAutostart.Checked;
+          
             setts.foreColor = labelTime.ForeColor;
             setts.backColor = labelTime.BackColor;
-            setts.font = labelTime.Font;
+            setts.fontText = this.labelTime.Font;
+
+            
             setts.Save();
         }
 
-        private void tsmiAutostart_CheckedChanged(object sender, EventArgs e)
-        {
-            bool isRun = false;
-
-
-        }
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)=>
+         SaveSettings();
     }
 }

@@ -50,24 +50,24 @@ namespace Clock.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool checkShowDate {
+        public bool chSDate {
             get {
-                return ((bool)(this["checkShowDate"]));
+                return ((bool)(this["chSDate"]));
             }
             set {
-                this["checkShowDate"] = value;
+                this["chSDate"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool checkShowWeekday {
+        public bool chSWeekday {
             get {
-                return ((bool)(this["checkShowWeekday"]));
+                return ((bool)(this["chSWeekday"]));
             }
             set {
-                this["checkShowWeekday"] = value;
+                this["chSWeekday"] = value;
             }
         }
         
@@ -108,12 +108,60 @@ namespace Clock.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public global::System.Drawing.Font font {
+        public global::System.Drawing.Font fontText {
             get {
-                return ((global::System.Drawing.Font)(this["font"]));
+                return ((global::System.Drawing.Font)(this["fontText"]));
             }
             set {
-                this["font"] = value;
+                this["fontText"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool isRun {
+            get {
+                return ((bool)(this["isRun"]));
+            }
+            set {
+                this["isRun"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool chSControl {
+            get {
+                return ((bool)(this["chSControl"]));
+            }
+            set {
+                this["chSControl"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool autostart {
+            get {
+                return ((bool)(this["autostart"]));
+            }
+            set {
+                this["autostart"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string alarm {
+            get {
+                return ((string)(this["alarm"]));
+            }
+            set {
+                this["alarm"] = value;
             }
         }
     }
